@@ -1,0 +1,38 @@
+DEFAULT_GLOSSARY = {
+    "yield curve": "收益率曲线",
+    "duration": "久期",
+    "convexity": "凸性",
+    "discounted cash flow": "贴现现金流",
+    "net present value": "净现值",
+    "internal rate of return": "内部收益率",
+    "equity": "股权 / 股票（按上下文选择）",
+    "fixed income": "固定收益",
+    "derivatives": "衍生品",
+    "option premium": "期权费",
+    "strike price": "行权价",
+    "volatility": "波动率",
+    "liquidity": "流动性",
+    "leverage": "杠杆",
+    "capital structure": "资本结构",
+    "arbitrage": "套利",
+    "portfolio": "投资组合",
+    "risk premium": "风险溢价",
+    "beta": "贝塔系数",
+    "alpha": "阿尔法",
+    "coupon": "票息",
+    "maturity": "到期日 / 期限（按上下文选择）",
+    "basis point": "基点",
+    "spread": "利差 / 价差（按上下文选择）",
+    "cash flow": "现金流",
+    "balance sheet": "资产负债表",
+    "income statement": "利润表",
+    "free cash flow": "自由现金流",
+    "weighted average cost of capital": "加权平均资本成本",
+    "capital asset pricing model": "资本资产定价模型",
+    "efficient frontier": "有效前沿",
+    "sharpe ratio": "夏普比率",
+}
+
+
+def glossary_text() -> str:
+    return "\n".join(f"- {k}: {v}" for k, v in DEFAULT_GLOSSARY.items())

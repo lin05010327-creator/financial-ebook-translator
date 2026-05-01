@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: financial-ebook-translator
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OCR_PROVIDER
+        value: auto
+      - key: MAX_FILE_MB
+        value: "200"
+      - key: MAX_OCR_PAGES
+        value: "80"
+      - key: MAX_TRANSLATION_CHARS_PER_BATCH
+        value: "6000"
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: ebook-translator-data
+      mountPath: /var/data
+      sizeGB: 10
